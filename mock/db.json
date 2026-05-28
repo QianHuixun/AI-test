@@ -1,0 +1,537 @@
+{
+  "overview": {
+    "todayElectricity": 2768,
+    "todayWater": 642,
+    "monthElectricity": 74260,
+    "monthWater": 17380,
+    "trend": [
+      {
+        "date": "2026-05-22",
+        "electricity": 2480,
+        "water": 598
+      },
+      {
+        "date": "2026-05-23",
+        "electricity": 2590,
+        "water": 612
+      },
+      {
+        "date": "2026-05-24",
+        "electricity": 2310,
+        "water": 566
+      },
+      {
+        "date": "2026-05-25",
+        "electricity": 2680,
+        "water": 625
+      },
+      {
+        "date": "2026-05-26",
+        "electricity": 2815,
+        "water": 651
+      },
+      {
+        "date": "2026-05-27",
+        "electricity": 2730,
+        "water": 636
+      },
+      {
+        "date": "2026-05-28",
+        "electricity": 2768,
+        "water": 642
+      }
+    ],
+    "areaRatio": [
+      {
+        "name": "东区",
+        "value": 32
+      },
+      {
+        "name": "西区",
+        "value": 24
+      },
+      {
+        "name": "南区",
+        "value": 21
+      },
+      {
+        "name": "北区",
+        "value": 14
+      },
+      {
+        "name": "实验区",
+        "value": 9
+      }
+    ]
+  },
+  "buildings": [
+    {
+      "id": "b1",
+      "name": "第一教学楼",
+      "area": "东区",
+      "floors": 6,
+      "status": "正常使用",
+      "todayElectricity": 420,
+      "todayWater": 96,
+      "monthElectricity": 12500,
+      "monthWater": 2800,
+      "trend": [
+        {
+          "date": "2026-05-22",
+          "electricity": 390,
+          "water": 90
+        },
+        {
+          "date": "2026-05-23",
+          "electricity": 410,
+          "water": 92
+        },
+        {
+          "date": "2026-05-24",
+          "electricity": 386,
+          "water": 88
+        },
+        {
+          "date": "2026-05-25",
+          "electricity": 422,
+          "water": 97
+        },
+        {
+          "date": "2026-05-26",
+          "electricity": 438,
+          "water": 101
+        },
+        {
+          "date": "2026-05-27",
+          "electricity": 431,
+          "water": 98
+        },
+        {
+          "date": "2026-05-28",
+          "electricity": 420,
+          "water": 96
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2026-01",
+          "electricity": 11800,
+          "water": 2600
+        },
+        {
+          "month": "2026-02",
+          "electricity": 10900,
+          "water": 2450
+        },
+        {
+          "month": "2026-03",
+          "electricity": 12140,
+          "water": 2730
+        },
+        {
+          "month": "2026-04",
+          "electricity": 12680,
+          "water": 2860
+        },
+        {
+          "month": "2026-05",
+          "electricity": 12500,
+          "water": 2800
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "name": "第二教学楼",
+      "area": "西区",
+      "floors": 5,
+      "status": "正常使用",
+      "todayElectricity": 390,
+      "todayWater": 88,
+      "monthElectricity": 11300,
+      "monthWater": 2500,
+      "trend": [
+        {
+          "date": "2026-05-22",
+          "electricity": 358,
+          "water": 83
+        },
+        {
+          "date": "2026-05-23",
+          "electricity": 372,
+          "water": 85
+        },
+        {
+          "date": "2026-05-24",
+          "electricity": 344,
+          "water": 79
+        },
+        {
+          "date": "2026-05-25",
+          "electricity": 386,
+          "water": 87
+        },
+        {
+          "date": "2026-05-26",
+          "electricity": 402,
+          "water": 91
+        },
+        {
+          "date": "2026-05-27",
+          "electricity": 395,
+          "water": 90
+        },
+        {
+          "date": "2026-05-28",
+          "electricity": 390,
+          "water": 88
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2026-01",
+          "electricity": 10640,
+          "water": 2330
+        },
+        {
+          "month": "2026-02",
+          "electricity": 9900,
+          "water": 2210
+        },
+        {
+          "month": "2026-03",
+          "electricity": 10850,
+          "water": 2400
+        },
+        {
+          "month": "2026-04",
+          "electricity": 11480,
+          "water": 2550
+        },
+        {
+          "month": "2026-05",
+          "electricity": 11300,
+          "water": 2500
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "name": "实验楼",
+      "area": "实验区",
+      "floors": 8,
+      "status": "正常使用",
+      "todayElectricity": 640,
+      "todayWater": 124,
+      "monthElectricity": 16860,
+      "monthWater": 3340,
+      "trend": [
+        {
+          "date": "2026-05-22",
+          "electricity": 602,
+          "water": 118
+        },
+        {
+          "date": "2026-05-23",
+          "electricity": 618,
+          "water": 120
+        },
+        {
+          "date": "2026-05-24",
+          "electricity": 590,
+          "water": 112
+        },
+        {
+          "date": "2026-05-25",
+          "electricity": 632,
+          "water": 124
+        },
+        {
+          "date": "2026-05-26",
+          "electricity": 665,
+          "water": 130
+        },
+        {
+          "date": "2026-05-27",
+          "electricity": 651,
+          "water": 126
+        },
+        {
+          "date": "2026-05-28",
+          "electricity": 640,
+          "water": 124
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2026-01",
+          "electricity": 15100,
+          "water": 3000
+        },
+        {
+          "month": "2026-02",
+          "electricity": 14480,
+          "water": 2860
+        },
+        {
+          "month": "2026-03",
+          "electricity": 16020,
+          "water": 3180
+        },
+        {
+          "month": "2026-04",
+          "electricity": 17040,
+          "water": 3390
+        },
+        {
+          "month": "2026-05",
+          "electricity": 16860,
+          "water": 3340
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "name": "综合教学楼",
+      "area": "南区",
+      "floors": 7,
+      "status": "正常使用",
+      "todayElectricity": 520,
+      "todayWater": 132,
+      "monthElectricity": 14320,
+      "monthWater": 3680,
+      "trend": [
+        {
+          "date": "2026-05-22",
+          "electricity": 490,
+          "water": 125
+        },
+        {
+          "date": "2026-05-23",
+          "electricity": 512,
+          "water": 129
+        },
+        {
+          "date": "2026-05-24",
+          "electricity": 468,
+          "water": 119
+        },
+        {
+          "date": "2026-05-25",
+          "electricity": 530,
+          "water": 136
+        },
+        {
+          "date": "2026-05-26",
+          "electricity": 548,
+          "water": 140
+        },
+        {
+          "date": "2026-05-27",
+          "electricity": 534,
+          "water": 137
+        },
+        {
+          "date": "2026-05-28",
+          "electricity": 520,
+          "water": 132
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2026-01",
+          "electricity": 13100,
+          "water": 3200
+        },
+        {
+          "month": "2026-02",
+          "electricity": 12640,
+          "water": 3050
+        },
+        {
+          "month": "2026-03",
+          "electricity": 13950,
+          "water": 3500
+        },
+        {
+          "month": "2026-04",
+          "electricity": 14520,
+          "water": 3740
+        },
+        {
+          "month": "2026-05",
+          "electricity": 14320,
+          "water": 3680
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "name": "北区教学楼",
+      "area": "北区",
+      "floors": 5,
+      "status": "正常使用",
+      "todayElectricity": 318,
+      "todayWater": 75,
+      "monthElectricity": 8720,
+      "monthWater": 2060,
+      "trend": [
+        {
+          "date": "2026-05-22",
+          "electricity": 296,
+          "water": 70
+        },
+        {
+          "date": "2026-05-23",
+          "electricity": 302,
+          "water": 71
+        },
+        {
+          "date": "2026-05-24",
+          "electricity": 286,
+          "water": 68
+        },
+        {
+          "date": "2026-05-25",
+          "electricity": 316,
+          "water": 74
+        },
+        {
+          "date": "2026-05-26",
+          "electricity": 330,
+          "water": 78
+        },
+        {
+          "date": "2026-05-27",
+          "electricity": 325,
+          "water": 77
+        },
+        {
+          "date": "2026-05-28",
+          "electricity": 318,
+          "water": 75
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2026-01",
+          "electricity": 8200,
+          "water": 1900
+        },
+        {
+          "month": "2026-02",
+          "electricity": 7800,
+          "water": 1810
+        },
+        {
+          "month": "2026-03",
+          "electricity": 8500,
+          "water": 2000
+        },
+        {
+          "month": "2026-04",
+          "electricity": 8920,
+          "water": 2120
+        },
+        {
+          "month": "2026-05",
+          "electricity": 8720,
+          "water": 2060
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "name": "艺术教学楼",
+      "area": "西区",
+      "floors": 4,
+      "status": "维修中",
+      "todayElectricity": 480,
+      "todayWater": 127,
+      "monthElectricity": 10560,
+      "monthWater": 3000,
+      "trend": [
+        {
+          "date": "2026-05-22",
+          "electricity": 344,
+          "water": 112
+        },
+        {
+          "date": "2026-05-23",
+          "electricity": 376,
+          "water": 115
+        },
+        {
+          "date": "2026-05-24",
+          "electricity": 236,
+          "water": 100
+        },
+        {
+          "date": "2026-05-25",
+          "electricity": 394,
+          "water": 118
+        },
+        {
+          "date": "2026-05-26",
+          "electricity": 524,
+          "water": 129
+        },
+        {
+          "date": "2026-05-27",
+          "electricity": 544,
+          "water": 132
+        },
+        {
+          "date": "2026-05-28",
+          "electricity": 480,
+          "water": 127
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2026-01",
+          "electricity": 9600,
+          "water": 2640
+        },
+        {
+          "month": "2026-02",
+          "electricity": 9100,
+          "water": 2510
+        },
+        {
+          "month": "2026-03",
+          "electricity": 10020,
+          "water": 2860
+        },
+        {
+          "month": "2026-04",
+          "electricity": 10900,
+          "water": 3090
+        },
+        {
+          "month": "2026-05",
+          "electricity": 10560,
+          "water": 3000
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "buildingId": "b1",
+      "date": "2026-05-28",
+      "electricity": 7.6,
+      "water": 4.9,
+      "remark": "原神启动！",
+      "id": 1
+    },
+    {
+      "buildingId": "b3",
+      "date": "2026-05-28",
+      "electricity": 11111,
+      "water": 222222,
+      "remark": "",
+      "id": 2
+    }
+  ]
+}
