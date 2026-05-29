@@ -1,147 +1,156 @@
-# 学校教学楼水电能耗可视化平台
+# 对话质量打标工具
 
-这是一个基于 Vue 3 + Vite 的课程实践项目，用于展示学校教学楼水电能耗数据。系统包含总览页、详情页和数据上报页，使用 ECharts 展示折线图、柱状图、饼图，并通过 Node.js API 服务读写 PostgreSQL 数据库。
+用于智能客服对话人工质检的本地网页工具。标注员可以上传 `conversations.json`，逐条浏览用户与客服对话，为每条客服回复选择质量标签、问题标签和备注，并导出 JSON 或 CSV 标注结果。
 
-## 技术栈
+## 功能
+
+- 导入本地 JSON、示例数据或之前导出的标注 JSON。
+- 逐条浏览客服回复，支持上一条 / 下一条、列表跳转和编号跳转。
+- 支持搜索用户问题、客服回复、备注、标签和 ID。
+- 支持主标签单选：准确、部分准确、不准确、跑题、编造信息、表达问题、需复核。
+- 支持问题标签多选：信息缺失、过度承诺、未按流程引导、语气不合适、重复啰嗦、未识别用户意图。
+- 支持标签统计、进度统计、已标注 / 未标注筛选、备注填写和数据库持久化保存。
+- 支持导出 JSON / CSV，CSV 带 UTF-8 BOM，方便 Excel / WPS 打开。
+
+## 技术实现
 
 | 分类 | 技术 |
 | --- | --- |
 | 前端框架 | Vue 3 |
 | 构建工具 | Vite |
-| 路由 | Vue Router |
-| 图表 | ECharts |
-| HTTP 请求 | axios |
 | 后端 API | Node.js + Express |
-| 数据库 | PostgreSQL |
-| 数据库部署 | Docker |
+| 数据库 | PostgreSQL 16 + Docker |
+| 数据库驱动 | pg |
+| 单元测试 | Vitest |
+| E2E 测试 | Playwright |
+| 文件读取 | 浏览器 `FileReader` |
+| 文件导出 | `Blob` + `URL.createObjectURL` |
+| 本地保存 | `localStorage` 仅保存当前批次、筛选、搜索等 UI 状态 |
+
+工具使用本地 PostgreSQL 持久化导入批次、对话、消息、标注项、标注历史和导出记录。
 
 ## 运行方式
 
-安装依赖：
-
 ```bash
 npm install
-```
-
-启动数据库并导入初始数据：
-
-```bash
 npm run db:up
-npm run db:seed
+npm run db:schema
 npm run api
-```
-
-启动前端服务：
-
-```bash
 npm run dev
 ```
 
 默认访问：
 
 ```text
-http://localhost:5173/overview
+http://localhost:5173/
 ```
 
-## 页面说明
-
-| 页面 | 路由 | 功能 |
-| --- | --- | --- |
-| 总览页 | `/overview` | 统计卡片、趋势折线图、教学楼柱状图、区域占比饼图、教学楼列表 |
-| 详情页 | `/building/:id` | 单楼基础信息、当前指标、趋势图、月度对比图 |
-| 数据上报页 | `/report` | 表单校验、POST 提交、提交状态反馈 |
-
-## API 与数据库
-
-Vite 会将 `/api` 代理到 `http://localhost:3001`，后端服务会读写 PostgreSQL 数据库。
-
-| 方法 | 接口 | 用途 |
-| --- | --- | --- |
-| GET | `/api/overview` | 获取总览数据 |
-| GET | `/api/buildings` | 获取教学楼列表 |
-| GET | `/api/buildings/:id` | 获取教学楼详情 |
-| POST | `/api/reports` | 提交能耗上报 |
-
-数据库启动和初始化：
-
-```bash
-npm run db:up
-npm run db:seed
-```
-
-后端启动：
-
-```bash
-npm run api
-```
-
-数据表：
-
-| 表名 | 用途 |
-| --- | --- |
-| `buildings` | 教学楼基础信息 |
-| `energy_daily` | 每栋楼每天的水电能耗最终值 |
-| `reports` | 每一次表单上报的历史记录 |
-
-## 性能优化说明
-
-1. 路由懒加载：`src/router/index.js` 中所有页面组件使用 `import()` 动态导入，减少首屏加载体积。
-2. ECharts 按需引入：`src/plugins/echarts.js` 只注册折线图、柱状图、饼图、Tooltip、Legend、Grid 和 Canvas 渲染器。
-3. 前端接口短缓存：`src/api/energy.js` 对总览数据和教学楼列表做 60 秒内存缓存，减少页面切换时的重复请求。
-4. 后端接口短缓存：`server/index.js` 对总览、教学楼列表、教学楼详情做 30 秒内存缓存，上报成功后自动清空缓存。
-5. 数据库索引优化：`server/schema.sql` 为日期查询、单楼趋势、最新上报和区域查询补充索引。
-6. 错误提示优化：前端会显示数据库未启动、表未初始化、API 未启动等更明确的错误提示。
-
-## 浏览器兼容性测试方案
-
-| 浏览器 | 测试内容 |
-| --- | --- |
-| Chrome 最新版 | 页面布局、图表渲染、接口请求、表单提交 |
-| Edge 最新版 | 路由跳转、详情页刷新、图表自适应 |
-| Firefox 最新版 | tooltip 展示、响应式布局、错误状态 |
-
-测试步骤：
-
-1. 分别在 Chrome、Edge、Firefox 中访问 `/overview`。
-2. 检查统计卡片、折线图、柱状图、饼图和教学楼列表是否正常。
-3. 点击“查看详情”，检查是否进入正确详情页。
-4. 刷新详情页，检查是否能根据路由参数重新加载。
-5. 访问 `/report`，测试表单校验和 POST 提交。
-6. 打开 Network 面板，检查 GET/POST 请求方法、状态码和响应内容。
-7. 调整窗口宽度，检查图表和布局是否自适应。
-
-## 项目结构
+API 默认访问：
 
 ```text
-src/
-  api/
-    energy.js
-  components/
-    BuildingTable.vue
-    ChartPanel.vue
-    EnergyBarChart.vue
-    EnergyLineChart.vue
-    EnergyPieChart.vue
-    ReportForm.vue
-    StateView.vue
-    StatCard.vue
-  plugins/
-    echarts.js
-  router/
-    index.js
-  views/
-    BuildingDetail.vue
-    Overview.vue
-    Report.vue
-  App.vue
-  main.js
-  styles.css
-server/
-  db.js
-  index.js
-  schema.sql
-  seed.js
-  start-postgres.js
-mock/
-  db.json  # 仅作为数据库初始化种子数据
+http://localhost:3001/api/health
 ```
+
+构建静态文件：
+
+```bash
+npm run build
+```
+
+构建产物位于 `dist/`，可部署到任意静态网页服务。
+
+## 测试与截图
+
+```bash
+npm run test:unit
+npm run test:api
+npm run test:e2e
+npm run test
+npm run screenshots
+```
+
+截图产物：
+
+- `docs/screenshots/01-empty-state.png`
+- `docs/screenshots/02-annotation-workspace.png`
+- `docs/screenshots/03-export-result.png`
+
+## 数据说明
+
+示例数据位于：
+
+```text
+public/sample-conversations.json
+```
+
+真实附件建议放在：
+
+```text
+data/conversations.json
+```
+
+`data/conversations.json` 已在 `.gitignore` 中忽略，避免误提交真实业务数据。
+
+工具会识别以下结构：
+
+- JSON 数组。
+- 包含 `conversations`、`data`、`records`、`items`、`list` 或 `cases` 字段的对象。
+- 单条对象中包含 `messages`、`dialogues`、`conversation`、`history`、`turns` 等消息数组。
+- 单轮问答对象中包含 `question` / `answer`、`user_question` / `assistant_answer`、`query` / `response` 等字段。
+- 工具之前导出的 JSON 标注结果。
+- 常见文本字段中的未转义英文双引号，例如 `APP的"设置-账号安全"中操作`，工具会尝试自动修复后导入。
+
+推荐格式：
+
+```json
+[
+  {
+    "conversation_id": "conv_001",
+    "messages": [
+      {
+        "role": "user",
+        "content": "订单什么时候发货？"
+      },
+      {
+        "role": "assistant",
+        "content": "您好，订单通常会在付款后 48 小时内发货。"
+      }
+    ]
+  }
+]
+```
+
+## 导出字段
+
+CSV 导出字段：
+
+```text
+conversation_id,response_id,user_question,assistant_answer,main_label,issue_tags,note,updated_at
+```
+
+JSON 导出包含来源文件名、导出时间、总数、已标注数、标签体系和完整标注项。
+
+## 数据库存储
+
+项目会写入以下表：
+
+- `datasets`：一次 JSON 导入批次。
+- `conversations`：对话级原始数据。
+- `messages`：用户和客服消息。
+- `annotation_items`：每条客服回复的当前标注结果。
+- `annotation_history`：标注变更历史。
+- `export_jobs`：JSON / CSV 导出记录。
+
+标注时前端调用 `PATCH /api/annotation-items/:responseId`，并携带当前 `datasetId`，因此只更新当前选中的客服回复。
+
+## 快捷键
+
+- `Alt + ←`：上一条。
+- `Alt + →`：下一条。
+- `Ctrl / Cmd + 1-7`：选择对应主标签。
+- `Ctrl / Cmd + S`：保存当前标注时间。
+- `Alt + N`：聚焦备注。
+
+## 答卷简述
+
+实现了一个客服对话质量标注工具，支持上传 JSON、逐条浏览客服回复、选择质量标签/问题标签并填写备注。数据通过 Node.js API 持久化到 Docker PostgreSQL，刷新后可恢复；同时支持搜索、跳转、统计和 JSON/CSV 导出。
