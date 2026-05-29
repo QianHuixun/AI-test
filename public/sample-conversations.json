@@ -1,0 +1,69 @@
+{
+  "conversations": [
+    {
+      "conversation_id": "conv_001",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我昨天买的订单什么时候发货？"
+        },
+        {
+          "role": "assistant",
+          "content": "您好，订单通常会在付款后 48 小时内发货。如遇促销高峰可能会延迟，建议您在订单详情页查看最新物流状态。"
+        },
+        {
+          "role": "user",
+          "content": "可以帮我催一下吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "可以的，请提供订单编号，我会帮您记录催发需求。"
+        }
+      ]
+    },
+    {
+      "conversation_id": "conv_002",
+      "messages": [
+        {
+          "role": "客户",
+          "content": "会员积分怎么兑换优惠券？"
+        },
+        {
+          "role": "客服",
+          "content": "您可以在 App 首页进入会员中心，点击积分商城，选择可兑换的优惠券并确认兑换。"
+        }
+      ]
+    },
+    {
+      "id": "conv_003",
+      "question": "商品用了两天坏了，可以退吗？",
+      "answer": "所有商品都可以无条件使用一年后退款。"
+    },
+    {
+      "session_id": "conv_004",
+      "turns": [
+        {
+          "question": "发票在哪里开？",
+          "answer": "您可以在订单详情页点击申请发票，填写抬头和税号后提交。"
+        },
+        {
+          "question": "电子发票多久能收到？",
+          "answer": "一般会在提交后 24 小时内发送到您填写的邮箱。"
+        }
+      ]
+    },
+    {
+      "conversationId": "conv_005",
+      "messages": [
+        {
+          "sender": "user",
+          "text": "为什么优惠券用不了？"
+        },
+        {
+          "sender": "assistant",
+          "text": "请确认优惠券是否在有效期内、订单金额是否满足门槛，以及商品是否支持该优惠券。"
+        }
+      ]
+    }
+  ]
+}
