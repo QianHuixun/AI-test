@@ -1,16 +1,16 @@
 services:
   postgres:
     image: postgres:16
-    container_name: campus-energy-postgres
+    container_name: conversation-annotator-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: campus_energy
-      POSTGRES_USER: campus_user
-      POSTGRES_PASSWORD: campus_password
+      POSTGRES_DB: conversation_annotator
+      POSTGRES_USER: annotator_user
+      POSTGRES_PASSWORD: annotator_password
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - annotator_postgres_data:/var/lib/postgresql/data
 
 volumes:
-  postgres_data:
+  annotator_postgres_data:
